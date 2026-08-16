@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 
 <head>
-  <title>BuchakeApp</title>
+  <title>ぶっちゃけさん</title>
   <%= favicon_link_tag('favicon.ico') %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+  <%= javascript_include_tag 'application' %>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'application', media: 'all' %>
 
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
   <script src="https://kit.fontawesome.com/87ea4c493f.js" crossorigin="anonymous"></script>
@@ -18,39 +18,33 @@
 <body>
   <div class="container">
     <header class="d-flex flex-wrap justify-content-center py-3 border-bottom">
-      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
-        <div class="bi me-2">
-          <%= embedded_svg('logo.svg', class: 'logo-icon')%>
-        </div>
-      </a>
+      <%= link_to root_path, class: "d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none" do %>
+        <div class="bi me-2"><%= embedded_svg('logo.svg', class: 'logo-icon') %></div>
+      <% end %>
       <ul class="nav nav-pills fw-bold align-items-center">
-        <% if @current_user && !@current_user.name.start_with?("ゲストユーザ") %>
+        <% if logged_in? %>
         <li class="nav-item">
-          <%= link_to(@current_user.name, "/detail", class: "text-decoration-none text-dark mx-3") %>
+          <%= link_to current_user.name, account_path, class: "text-decoration-none text-dark mx-3" %>
         </li>
         <li class="nav-item">
-          <%= link_to("グループリスト", "/groups/index", class: "text-decoration-none text-dark mx-3") %>
+          <%= link_to "グループリスト", groups_path, class: "text-decoration-none text-dark mx-3" %>
         </li>
         <li class="nav-item">
-          <%= link_to("ログアウト", "/logout", {method: "post", class: "text-decoration-none text-dark mx-3"}) %>
+          <%= link_to "ログアウト", logout_path, method: :post, class: "text-decoration-none text-dark mx-3" %>
         </li>
         <% else %>
         <li class="nav-item my-2">
-          <%= link_to("ログイン", "/login", class: "text-decoration-none text-dark mx-3 my-1") %>
+          <%= link_to "ログイン", login_path, class: "text-decoration-none text-dark mx-3 my-1" %>
         </li>
         <li class="nav-item my-2">
-          <%= link_to("新規登録", "/signup", class: "text-decoration-none text-dark mx-3 my-1") %>
+          <%= link_to "新規登録", signup_path, class: "text-decoration-none text-dark mx-3 my-1" %>
         </li>
         <% end %>
       </ul>
     </header>
   </div>
 
-  <% if flash[:notice] %>
-  <div class="flash">
-    <%= flash[:notice] %>
-  </div>
-  <% end %>
+  <%= render "shared/flash" %>
 
   <%= yield %>
 </body>

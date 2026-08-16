@@ -3,22 +3,36 @@
     <div class="row justify-content-center mt-5">
       <div class="col-lg-6 col-sm-6 col-10 text-center">
         <div class="title fw-bold mb-5">さあ、どの部屋に行く？</div>
+
+        <% if @groups.empty? %>
+          <p class="text-secondary">まだどのグループにも参加していません。</p>
+          <div class="me-0 mx-md-3">
+            <%= link_to "グループを作成する", new_group_path,
+                        class: "text-decoration-none group-button keyword-text my-4" %>
+          </div>
+          <div class="me-0 mx-md-3">
+            <%= link_to "グループに参加する", join_groups_path,
+                        class: "text-decoration-none group-button keyword-text my-4" %>
+          </div>
+        <% end %>
+
         <ul class="list-group list-group-flush py-3">
           <% @groups.each do |group| %>
-          <li class="list-group-item">
-            <div class="d-flex justify-content-between">
-              <div class="name-text py-3 p-md-3 text-start">
-                <%= group.name %>
-                (<%= group.users.where(disabled: false).count %>)
-                <div class="group-id text-secondary d-none d-md-block">
-                  ID: <%= group.id_token%></div>
-              </div>
-              <div class="button-container d-flex align-items-center">
-                <div class="me-2">
-                  <%= link_to("部屋に入る", "/groups/#{group.id_token}", class: "vote-text text-decoration-none vote-button-container") %>
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <div class="name-text py-3 p-md-3 text-start">
+                  <%= group.name %>
+                  (<%= @member_counts.fetch(group.id, 0) %>)
+                  <div class="group-id text-secondary d-none d-md-block">ID: <%= group.id_token %></div>
+                </div>
+                <div class="button-container d-flex align-items-center">
+                  <div class="me-2">
+                    <%= link_to "部屋に入る", group_path(group),
+                                class: "vote-text text-decoration-none vote-button-container" %>
+                  </div>
                 </div>
               </div>
-          </li>
+            </li>
           <% end %>
         </ul>
       </div>

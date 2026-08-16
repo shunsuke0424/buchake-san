@@ -1,0 +1,24 @@
+<%#
+  「ぶっちゃけ好き」ボタン。ページ初回描画と likes/*.js.erb の差し替えで共有する。
+  user            : 相手
+  liked           : この相手に送信済みか
+  like_slot_taken : 別の人に送っていてこの相手には送れない状態か
+%>
+<% if like_slot_taken %>
+  <button type="button" class="like-done-button keyword-text my-4 fw-bold" disabled>
+    <i class="fa-sharp fa-solid fa-circle-check green-heart"></i>
+    別の人に片想い中
+  </button>
+<% elsif liked %>
+  <%= link_to user_like_path(user), class: "text-decoration-none liked-button keyword-text my-4",
+              method: :delete, remote: true do %>
+    <i class="fa fa-heart liked-icon"></i>
+    ぶっちゃけ好き
+  <% end %>
+<% else %>
+  <%= link_to user_like_path(user), class: "text-decoration-none unlike-button keyword-text my-4",
+              method: :post, remote: true do %>
+    <i class="fa fa-heart unlike-icon"></i>
+    ぶっちゃけ好き
+  <% end %>
+<% end %>

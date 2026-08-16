@@ -1,0 +1,7 @@
+team:
+  name: テストグループ
+  id_token: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+other_team:
+  name: 別のグループ
+  id_token: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb

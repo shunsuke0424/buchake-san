@@ -1,0 +1,21 @@
+<%#
+  Bootstrap の form-floating 入力欄。
+  form      : form_with のフォームビルダー
+  attribute : 属性名 (:name など)
+  label     : ラベル文言
+  value     : 初期値（省略時はモデルの値。モデルを持たないフォームで使う）
+  password  : true なら伏せ字入力にする（省略時は通常のテキスト）
+  disabled  : true なら入力不可（確認表示用）
+%>
+<% field_id = "field_#{form.object_name}_#{attribute}" %>
+<% options = { class: "form-control", id: field_id, placeholder: label } %>
+<% options[:value] = local_assigns[:value] if local_assigns.key?(:value) %>
+<% options[:disabled] = true if local_assigns[:disabled] %>
+<div class="form-floating mb-3">
+  <% if local_assigns[:password] %>
+    <%= form.password_field attribute, options %>
+  <% else %>
+    <%= form.text_field attribute, options %>
+  <% end %>
+  <%= form.label attribute, label, for: field_id %>
+</div>

@@ -1,0 +1,21 @@
+# 質問1: 2択
+q1_effort:
+  question: 努力型か天才型か
+  option: 努力型
+
+q1_genius:
+  question: 努力型か天才型か
+  option: 天才型
+
+# 質問2: 3択（割合の丸めを確かめるため）
+q2_dog:
+  question: 動物に例えるなら
+  option: 犬
+
+q2_cat:
+  question: 動物に例えるなら
+  option: 猫
+
+q2_lion:
+  question: 動物に例えるなら
+  option: ライオン

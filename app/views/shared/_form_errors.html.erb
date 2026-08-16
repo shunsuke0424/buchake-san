@@ -1,0 +1,9 @@
+<%# record: ActiveModel オブジェクト。バリデーションエラーをまとめて出す %>
+<% if record.errors.any? %>
+  <div class="form-error mb-3">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <% record.errors.full_messages.each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+<% end %>

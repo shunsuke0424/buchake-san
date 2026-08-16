@@ -11,12 +11,15 @@ module App
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
 
-    # Configuration for the application, engines, and railties goes here.
-    #
-    # These settings can be overridden in specific environments using the files
-    # in config/environments, which are processed later.
-    #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    # 日本語圏向けサービスなので、画面表示は日本時間で行う。
+    # DB への保存は UTC のまま（Rails のデフォルト）。
+    config.time_zone = "Tokyo"
+
+    # ジェネレータが不要なファイルを作らないようにしておく。
+    config.generators do |g|
+      g.helper false
+      g.assets false
+      g.system_tests nil
+    end
   end
 end

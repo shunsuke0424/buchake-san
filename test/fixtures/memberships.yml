@@ -1,0 +1,19 @@
+alice_team:
+  user: alice
+  group: team
+
+bob_team:
+  user: bob
+  group: team
+
+carol_team:
+  user: carol
+  group: team
+
+admin_team:
+  user: admin
+  group: team
+
+outsider_other_team:
+  user: outsider
+  group: other_team

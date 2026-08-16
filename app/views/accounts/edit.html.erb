@@ -1,0 +1,22 @@
+<div class="main users-new">
+  <div class="container">
+    <div class="row justify-content-center my-5">
+      <div class="col-10 col-md-4 text-center">
+        <%= render "shared/form_errors", record: @user %>
+
+        <h1 class="h3 mb-5 pb-3 fw-bold">ユーザー名の変更</h1>
+
+        <%= form_with model: @user, url: account_path, method: :patch do |form| %>
+          <%= render "shared/floating_field", form: form, attribute: :name, label: "ユーザ名" %>
+          <div class="signin-button rounded">
+            <%= form.submit "保存する", class: "w-100 btn btn-lg text-white" %>
+          </div>
+        <% end %>
+
+        <div class="announce-text mt-3">
+          <%= link_to "アカウント情報に戻る", account_path, class: "fw-bold" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

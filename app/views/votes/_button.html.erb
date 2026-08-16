@@ -1,0 +1,19 @@
+<%#
+  投票ボタン1つ分。ページ初回描画と votes/*.js.erb の差し替えで共有する。
+  user    : 投票される相手
+  keyword : 選択肢
+  voted   : すでに投票済みか
+%>
+<% if voted %>
+  <%= link_to user_vote_path(user, keyword_id: keyword.id),
+              class: "py-3 text-decoration-none voted keyword-text my-1",
+              method: :delete, remote: true do %>
+    <%= keyword.option %>
+  <% end %>
+<% else %>
+  <%= link_to user_votes_path(user, keyword_id: keyword.id),
+              class: "py-3 text-decoration-none unvoted keyword-text my-1",
+              method: :post, remote: true do %>
+    <%= keyword.option %>
+  <% end %>
+<% end %>

@@ -1,0 +1,7 @@
+<%# message: モデルに紐づかないエラー文言（ログイン失敗など） %>
+<% if message.present? %>
+  <div class="form-error mb-3">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <%= message %>
+  </div>
+<% end %>

@@ -1,52 +1,40 @@
 module Admin
   class UsersController < BaseController
+    before_action :set_user, only: %i[edit update destroy]
+
     def index
       @users = User.order(updated_at: :desc)
     end
-    
-    def show
-      @user = User.includes(:likes).where(disabled: false).find_by(id: params[:id])
-      @votes_count = Vote.where(voted_id: @user.id).pluck(:voter_id).uniq.length
-      @likes_count = Like.where(liked_user_id: @user.id).count
-    end
-    
-    def edit
-      @user = User.find_by(id: params[:id])
-    end
+
+    def edit; end
 
     def update
-      @user = User.find_by(id: params[:id])
-      @user.name = params[:name]
-      @user.disabled = params[:disabled]
-      @user.admin = params[:admin]
-      
-      if @user.save
-        flash[:notice] = "ユーザー情報を編集しました"
-        redirect_to("/admin/users/index")
+      if @user.update(user_params)
+        redirect_to admin_users_path, notice: "ユーザー情報を編集しました"
       else
-        render("admin/users/edit")
+        render :edit, status: :unprocessable_entity
       end
     end
 
+    # 物理削除。投票・いいね・所属は User の dependent: :destroy で一緒に消える。
     def destroy
-      @user = User.find_by!(id: params[:id])
-      Vote.where(voter_id: @user.id).destroy_all
-      Vote.where(voted_id: @user.id).destroy_all
-      Like.where(like_user_id: @user.id).destroy_all
-      Like.where(liked_user_id: @user.id).destroy_all
+      if @user == current_user
+        return redirect_to(admin_users_path, notice: "自分自身は削除できません")
+      end
+
       @user.destroy!
-      flash[:notice] = "削除しました"
-      redirect_to("/admin/users/index")
-    rescue ActiveRecord::RecordNotFound => e
-      @error_message = "ユーザが見つかりません"
-      redirect_to("/admin/users/index")
+      redirect_to admin_users_path, notice: "削除しました"
     end
 
     private
 
-    def controller_action_authrized?
-      return unless @current_user
-      @current_user.admin?
+    def set_user
+      @user = User.find_by(id: params[:id])
+      redirect_to admin_users_path, notice: "ユーザが見つかりません" if @user.nil?
+    end
+
+    def user_params
+      params.require(:user).permit(:name, :disabled, :admin)
     end
   end
 end

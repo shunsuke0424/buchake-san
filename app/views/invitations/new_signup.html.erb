@@ -1,0 +1,26 @@
+<div class="main">
+  <div class="container-fluid fw-bold">
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-6 col-sm-6 col-10 text-center">
+        <%= render "shared/form_errors", record: @user %>
+
+        <div class="title fw-bold mb-5"><%= @group.name %>に参加する</div>
+
+        <%= form_with model: @user, url: invitation_signup_path(token: @group.id_token),
+                      method: :post do |form| %>
+          <%= render "shared/floating_field", form: form, attribute: :name, label: "新しいユーザ名" %>
+          <%= render "shared/floating_field", form: form, attribute: :password, label: "新しいパスワード",
+                     password: true %>
+          <div class="signin-button rounded">
+            <%= form.submit "参戦する", class: "w-100 btn btn-lg text-white" %>
+          </div>
+        <% end %>
+
+        <div class="announce-text mt-3">
+          既にアカウントをお持ちの方は<br>
+          <%= link_to "こちらからログインしてください", invitation_login_path(token: @group.id_token), class: "fw-bold" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

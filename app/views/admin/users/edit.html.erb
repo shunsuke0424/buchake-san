@@ -1,0 +1,32 @@
+<div class="main">
+  <div class="container">
+    <div class="row justify-content-center my-5">
+      <div class="col-10 col-md-5">
+        <%= render "shared/form_errors", record: @user %>
+
+        <h1 class="h3 mb-4 fw-bold text-center">ユーザー編集</h1>
+
+        <%= form_with model: @user, url: admin_user_path(@user), method: :patch do |form| %>
+          <%= render "shared/floating_field", form: form, attribute: :name, label: "ユーザ名" %>
+
+          <div class="form-check text-start mb-2">
+            <%= form.check_box :disabled, class: "form-check-input", id: "field_user_disabled" %>
+            <%= form.label :disabled, "退会済みにする", class: "form-check-label", for: "field_user_disabled" %>
+          </div>
+          <div class="form-check text-start mb-4">
+            <%= form.check_box :admin, class: "form-check-input", id: "field_user_admin" %>
+            <%= form.label :admin, "管理者にする", class: "form-check-label", for: "field_user_admin" %>
+          </div>
+
+          <div class="signin-button rounded">
+            <%= form.submit "保存する", class: "w-100 btn btn-lg text-white" %>
+          </div>
+        <% end %>
+
+        <div class="text-center mt-3">
+          <%= link_to "一覧に戻る", admin_users_path, class: "fw-bold" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

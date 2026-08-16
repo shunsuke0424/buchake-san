@@ -1,0 +1,4 @@
+bob_votes_alice_effort:
+  voter: bob
+  voted: alice
+  keyword: q1_effort
