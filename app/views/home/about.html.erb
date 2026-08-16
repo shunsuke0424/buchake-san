@@ -8,7 +8,8 @@
         普段はわからない周りからの自分の姿を今解き明かそう！
         <div class="row justify-content-center mt-5">
           <div class="my-5 col-10 col-md-5 text-center">
-            <%= link_to("今すぐ始める", "/signup", class: "fw-bold text-decoration-none start-button-container") %>
+            <%= link_to "今すぐ始める", (logged_in? ? account_path : signup_path),
+                        class: "fw-bold text-decoration-none start-button-container" %>
           </div>
         </div>
       </div>

@@ -1,0 +1,30 @@
+# パスワードは全員 "password"
+<% digest = BCrypt::Password.create("password", cost: BCrypt::Engine::MIN_COST) %>
+
+alice:
+  name: あかり
+  password_digest: <%= digest %>
+
+bob:
+  name: いつき
+  password_digest: <%= digest %>
+
+carol:
+  name: うみ
+  password_digest: <%= digest %>
+
+# どのグループにも属していない利用者
+outsider:
+  name: そとの人
+  password_digest: <%= digest %>
+
+admin:
+  name: 管理者
+  password_digest: <%= digest %>
+  admin: true
+
+# 退会済み
+retired:
+  name: やめた人
+  password_digest: <%= digest %>
+  disabled: true

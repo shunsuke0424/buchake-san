@@ -3,11 +3,20 @@ require_relative "../config/environment"
 require "rails/test_help"
 
 class ActiveSupport::TestCase
-  # Run tests in parallel with specified workers
   parallelize(workers: :number_of_processors)
 
-  # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
+  # test/fixtures/*.yml を全部読み込む
   fixtures :all
+end
 
-  # Add more helper methods to be used by all tests here...
+class ActionDispatch::IntegrationTest
+  FIXTURE_PASSWORD = "password".freeze
+
+  # ログイン状態を作る。フォーム経由なのでセッションの張り方もあわせて検証できる。
+  # 別の利用者に切り替える場合もあるので、先にログアウトしておく
+  # （ログイン中に POST /login すると require_guest で弾かれてしまうため）。
+  def log_in_as(user, password: FIXTURE_PASSWORD)
+    post logout_path
+    post login_path, params: { session: { name: user.name, password: password } }
+  end
 end

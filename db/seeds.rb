@@ -1,36 +1,42 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
-#   Character.create(name: "Luke", movie: movies.first)
-require 'csv'
-instances = CSV.open('db/data/keywords.csv', headers: true).to_a.map do |row|
-  {
-    option: row['option'],
-    question: row['question'],
-    created_at: Time.now,
-    updated_at: Time.now
-  }
-end
-instances.each do |hash|
-  keyword = Keyword.find_or_initialize_by(option: hash[:option], question: hash[:question])
-  keyword.save
-end
+require "csv"
 
-instances = CSV.open('db/data/users.csv', headers: true).to_a.map do |row|
-  {
-    name: row['name'],
-    password: row['password'],
-    created_at: Time.now,
-    updated_at: Time.now
-  }
+# --- 質問マスタ（本番でも必要なデータ） ------------------------------------
+# db/data/keywords.csv の1行が1つの「選択肢」。同じ question を持つ行がまとまって
+# ひとつの質問になる。何度実行しても増えないよう find_or_create_by で入れる。
+CSV.foreach(Rails.root.join("db/data/keywords.csv"), headers: true) do |row|
+  Keyword.find_or_create_by!(question: row["question"], option: row["option"])
 end
-instances.each do |hash|
-  @user = User.new(
-    name: hash[:name],
-    password: hash[:password]
-  )
-  @user.save
+puts "keywords: #{Keyword.count}件"
+
+# --- 開発用のダミーデータ ---------------------------------------------------
+# 本番では作らない。パスワードは全員共通で SEED_PASSWORD（既定 "password"）。
+if Rails.env.development?
+  password = ENV.fetch("SEED_PASSWORD", "password")
+
+  demo_users = %w[あかりさん いつきさん うみさん えいたさん おとはさん].map do |name|
+    User.find_or_create_by!(name: name) do |user|
+      user.password = password
+    end
+  end
+
+  admin = User.find_or_create_by!(name: "管理者さん") do |user|
+    user.password = password
+    user.admin = true
+  end
+
+  group = Group.find_or_create_by!(name: "デモグループ")
+  (demo_users + [admin]).each { |user| group.add_member(user) }
+
+  # 集計画面を確認できるよう、あかりさんに対する投票を適当に入れておく
+  target = demo_users.first
+  Keyword.grouped_by_question.each_value.with_index do |keywords, index|
+    voters = demo_users[1..] + [admin]
+    voters.each_with_index do |voter, voter_index|
+      keyword = keywords[(index + voter_index) % keywords.size]
+      Vote.find_or_create_by!(voter: voter, voted: target, keyword: keyword)
+    end
+  end
+
+  puts "users: #{User.count}件 / groups: #{Group.count}件 / votes: #{Vote.count}件"
+  puts "ログイン: 「#{target.name}」または「#{admin.name}」/ パスワード: #{password}"
 end

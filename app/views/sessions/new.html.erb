@@ -1,0 +1,24 @@
+<div class="main users-new">
+  <div class="container">
+    <div class="row justify-content-center my-5">
+      <div class="col-10 col-md-4 text-center">
+        <%= render "shared/error_message", message: @error_message %>
+
+        <h1 class="h3 mb-5 pb-3 fw-bold">ログイン</h1>
+
+        <%= form_with scope: :session, url: login_path, method: :post do |form| %>
+          <%= render "shared/floating_field", form: form, attribute: :name, label: "ユーザ名", value: @name %>
+          <%= render "shared/floating_field", form: form, attribute: :password, label: "パスワード",
+                     password: true, value: nil %>
+          <div class="signin-button rounded">
+            <%= form.submit "ログインする", class: "w-100 btn btn-lg text-white" %>
+          </div>
+        <% end %>
+
+        <div class="announce-text mt-3">
+          アカウントをお持ちでない方は<br><%= link_to "こちらから新規登録してください", signup_path, class: "fw-bold" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

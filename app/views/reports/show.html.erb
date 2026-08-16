@@ -1,0 +1,71 @@
+<div class="main user-show">
+  <div class="container fw-bold">
+    <div class="row justify-content-center my-5">
+      <div class="col-lg-4 col-10 text-center">
+        <div class="user-container">
+          <span class="user-name"><%= @user.name %></span>
+          さんの<br>ぶっちゃけられた結果を見る
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-5 pb-5">
+      <div class="col-lg-3 col-10">
+        <% if @report.voter_count.positive? %>
+          <div class="justify-content-center alert alert-secondary d-flex align-items-center" role="alert">
+            <div>
+              <i class="fa-solid fa-user"></i>
+              <%= @report.voter_count %>人が参加しました
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="col-lg-3 col-10">
+        <% if @report.like_count.positive? %>
+          <div class="justify-content-center alert alert-danger d-flex align-items-center" role="alert">
+            <div>
+              <i class="fa-solid fa-heart"></i>
+              <%= @report.like_count %>人から好かれてます
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-10">
+        <div class="result-container">
+          <% @report.question_results.each do |result| %>
+            <div class="mb-5 pb-5">
+              <div class="question mb-4 justify-content-center"><%= result.question %></div>
+
+              <% if result.answered? %>
+                <div class="row justify-content-center align-items-center">
+                  <div class="p-3 col-12 col-md-6 me-2 me-md-0">
+                    <div class="row">
+                      <% result.answers.each_with_index.reverse_each do |answer, index| %>
+                        <div class="col-6">
+                          <div class="result result-box-<%= index %> p-2 mb-2">
+                            <div class="option-container justify-content-center"><%= answer.option %></div>
+                            <div class="ratio-container justify-content-center"><%= answer.ratio %>%</div>
+                          </div>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                  <div class="chart-result col-md-6 col-9">
+                    <%= pie_chart result.chart_data, donut: true, suffix: "%", legend: false %>
+                  </div>
+                </div>
+              <% else %>
+                <div class="stamp-icon my-3 d-flex justify-content-center">
+                  <%= embedded_svg('stamp01.svg', class: 'stamp-icon') %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
